@@ -145,6 +145,71 @@ Top recommendations:
 
 ---
 
+## Phase 4 - Stress Test Results
+
+I wanted to see how my recommender would handle situations that weren't perfect, so I tested it with three different edge-case profiles. Each one highlighted a different limitation in the current scoring system.
+
+```
+########## EDGE-CASE STRESS TESTS ##########
+
+============================================================
+Profile: 1. Conflicting: hype body, sad heart
+  {'genre': 'classical', 'mood': 'melancholy', 'energy': 0.95, 'danceability': 0.92, 'valence': 0.05, 'tempo_bpm': 150.0}
+============================================================
+1. Elegy for Winter (Score: 0.62)
+   Because: genre match (+0.25), mood match (+0.13), energy similarity (+0.06), danceability similarity (+0.08), valence similarity (+0.08), tempo similarity (+0.02)
+
+2. Storm Runner (Score: 0.50)
+   Because: energy similarity (+0.15), danceability similarity (+0.12), valence similarity (+0.09), tempo similarity (+0.15)
+
+3. Iron Verdict (Score: 0.49)
+   Because: energy similarity (+0.16), danceability similarity (+0.10), valence similarity (+0.09), tempo similarity (+0.15)
+
+4. Gym Hero (Score: 0.48)
+   Because: energy similarity (+0.16), danceability similarity (+0.15), valence similarity (+0.04), tempo similarity (+0.12)
+
+5. Pulse Republic (Score: 0.45)
+   Because: energy similarity (+0.15), danceability similarity (+0.15), valence similarity (+0.04), tempo similarity (+0.11)
+
+============================================================
+Profile: 2. Genre that should match but doesn't
+  {'genre': 'EDM', 'mood': 'euphoric', 'energy': 0.9, 'danceability': 0.9, 'valence': 0.85, 'tempo_bpm': 128.0}
+============================================================
+1. Pulse Republic (Score: 0.73)
+   Because: mood match (+0.13), energy similarity (+0.16), danceability similarity (+0.16), valence similarity (+0.14), tempo similarity (+0.15)
+
+2. Gym Hero (Score: 0.59)
+   Because: energy similarity (+0.16), danceability similarity (+0.16), valence similarity (+0.14), tempo similarity (+0.14)
+
+3. Sunrise City (Score: 0.57)
+   Because: energy similarity (+0.15), danceability similarity (+0.14), valence similarity (+0.15), tempo similarity (+0.14)
+
+4. Rooftop Lights (Score: 0.57)
+   Because: energy similarity (+0.14), danceability similarity (+0.15), valence similarity (+0.14), tempo similarity (+0.14)
+
+5. Groove Machine (Score: 0.57)
+   Because: energy similarity (+0.14), danceability similarity (+0.15), valence similarity (+0.15), tempo similarity (+0.13)
+
+============================================================
+Profile: 3. Out-of-range / malformed inputs
+  {'genre': 'pop', 'mood': 'happy', 'energy': 1.6, 'danceability': -0.3, 'valence': 0.8, 'tempo_bpm': 320.0}
+============================================================
+1. Sunrise City (Score: 0.56)
+   Because: genre match (+0.25), mood match (+0.13), energy similarity (+0.04), danceability similarity (+0.00), valence similarity (+0.14), tempo similarity (+0.00)
+
+2. Gym Hero (Score: 0.45)
+   Because: genre match (+0.25), energy similarity (+0.05), danceability similarity (+0.00), valence similarity (+0.15), tempo similarity (+0.00)
+
+3. Rooftop Lights (Score: 0.30)
+   Because: mood match (+0.13), energy similarity (+0.03), danceability similarity (+0.00), valence similarity (+0.15), tempo similarity (+0.00)
+
+4. Pulse Republic (Score: 0.19)
+   Because: energy similarity (+0.04), danceability similarity (+0.00), valence similarity (+0.15), tempo similarity (+0.00)
+
+5. Groove Machine (Score: 0.18)
+   Because: energy similarity (+0.03), danceability similarity (+0.00), valence similarity (+0.15), tempo similarity (+0.00)
+```
+
 ## Experiments You Tried
 
 Use this section to document the experiments you ran. For example:
