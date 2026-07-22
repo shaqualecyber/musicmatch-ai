@@ -17,17 +17,69 @@ Replace this paragraph with your own summary of what your version does.
 
 ## How The System Works
 
-Explain your design in plain language.
+When I started designing this recommender, I wanted it to focus on finding the best match for the listener instead of assuming certain songs are automatically better because they’re faster or have more energy. My recommender uses a simple content-based approach by comparing each song’s characteristics to the user’s preferences. Every song receives a score based on how closely it matches what the user likes, and the songs with the highest scores are recommended first.
 
-Some prompts to answer:
+Song Features
 
-- What features does each `Song` use in your system
-  - For example: genre, mood, energy, tempo
-- What information does your `UserProfile` store
-- How does your `Recommender` compute a score for each song
-- How do you choose which songs to recommend
+Each Song includes:
 
-You can include a simple diagram or bullet list if helpful.
+* Genre
+* Mood
+* Energy
+* Valence
+* Danceability
+* Tempo (BPM)
+
+UserProfile
+
+The UserProfile stores the user’s preferred:
+
+* Genre
+* Mood
+* Energy
+* Valence
+* Danceability
+* Tempo (BPM)
+
+How Songs Are Scored
+
+Genre and mood receive points when they are an exact match with the user’s preferences. Energy, valence, danceability, and tempo are scored based on how close they are to the user’s preferred values instead of whether they are simply higher or lower. Each feature has a weight, and those weighted values are combined to create one overall recommendation score.
+
+### Algorithm Recipe
+
+The recommender compares every song to the UserProfile using six weighted features:
+
+* Genre: 25%
+* Mood: 13%
+* Energy: 16%
+* Danceability: 16%
+* Valence: 15%
+* Tempo: 15%
+
+Genre and mood earn the full amount of their weight when they match the user’s preferences. Energy, danceability, valence, and tempo are scored based on how close each song is to the user’s preferred values. Those six weighted scores are then added together to create one final recommendation score for each song.
+
+After looking over my dataset, I decided to give genre the highest weight because it is one of the strongest indicators of whether a song will match someone’s taste. I gave mood a lower weight because it overlaps with energy and valence, which already describe part of the same feeling. I spread the rest of the weight across the numerical features so the final score would be more balanced and not depend too heavily on just one characteristic.
+
+Choosing Recommendations
+
+After every song has been scored, the recommender sorts the songs from the highest score to the lowest score. The songs with the strongest overall match are recommended to the user first.
+
+### Potential Bias
+
+Because genre has the highest weight, the recommender may favor songs from the user’s preferred genre even when a song from another genre has a similar mood, energy, or overall feel. The small dataset may also limit the variety of recommendations and cause some songs to appear more often than others.
+
+### Recommendation Flow
+
+```mermaid
+flowchart TD
+    A[User Preferences] --> B[Load songs.csv]
+    B --> C[Loop through every song]
+    C --> D[Compare song features to user preferences]
+    D --> E[Calculate weighted score]
+    E --> F[Store score]
+    F --> G[Sort songs from highest to lowest score]
+    G --> H[Return Top K recommendations]
+```
 
 ---
 
@@ -71,12 +123,22 @@ You can add more tests in `tests/test_recommender.py`.
 Paste a sample of your recommender's output here as a text block so a reader can see what it produces:
 
 ```
-# e.g.:
-# User profile: genre=indie, mood=chill, energy=low
-# Recommendations:
-#   1. ...
-#   2. ...
-#   3. ...
+Top recommendations:
+
+1. Sunrise City (Score: 0.98)
+   Because: genre match (+0.25), mood match (+0.13), energy similarity (+0.16), danceability similarity (+0.15), valence similarity (+0.14), tempo similarity (+0.15)
+
+2. Gym Hero (Score: 0.81)
+   Because: genre match (+0.25), energy similarity (+0.14), danceability similarity (+0.14), valence similarity (+0.15), tempo similarity (+0.13)
+
+3. Rooftop Lights (Score: 0.72)
+   Because: mood match (+0.13), energy similarity (+0.15), danceability similarity (+0.15), valence similarity (+0.15), tempo similarity (+0.14)
+
+4. Groove Machine (Score: 0.59)
+   Because: energy similarity (+0.16), danceability similarity (+0.14), valence similarity (+0.15), tempo similarity (+0.14)
+
+5. Pulse Republic (Score: 0.58)
+   Because: energy similarity (+0.15), danceability similarity (+0.14), valence similarity (+0.15), tempo similarity (+0.14)
 ```
 
 **Screenshot or video** *(optional)*: <!-- Insert a screenshot or demo video link here -->
