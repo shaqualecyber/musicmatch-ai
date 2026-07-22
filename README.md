@@ -2,16 +2,7 @@
 
 ## Project Summary
 
-In this project you will build and explain a small music recommender system.
-
-Your goal is to:
-
-- Represent songs and a user "taste profile" as data
-- Design a scoring rule that turns that data into recommendations
-- Evaluate what your system gets right and wrong
-- Reflect on how this mirrors real world AI recommenders
-
-Replace this paragraph with your own summary of what your version does.
+For this project, I built a content-based music recommender that suggests songs based on a user's preferences. Each song is compared to the user's preferred genre, mood, energy, danceability, valence, and tempo, then given a weighted score. I also tested the recommender with different user profiles to see where it worked well and where it struggled.
 
 ---
 
@@ -212,38 +203,23 @@ Profile: 3. Out-of-range / malformed inputs
 
 ## Experiments You Tried
 
-Use this section to document the experiments you ran. For example:
+I tested the recommender with a normal user profile along with several edge-case profiles. One profile used conflicting preferences, another used "EDM" to see how the recommender handled similar genres, and another used unrealistic input values to see how the program responded.
 
-- What happened when you changed the weight on genre from 2.0 to 0.5
-- What happened when you added tempo or valence to the score
-- How did your system behave for different types of users
+I also changed the scoring weights by increasing the importance of energy and lowering the importance of genre. Even though I only changed two weights, several songs moved up or down in the rankings. That showed me how much the scoring weights influence the final recommendations.
 
 ---
 
 ## Limitations and Risks
 
-Summarize some limitations of your recommender.
-
-Examples:
-
-- It only works on a tiny catalog
-- It does not understand lyrics or language
-- It might over favor one genre or mood
-
-You will go deeper on this in your model card.
+One limitation I noticed is that the recommender only recognizes exact genre matches. During testing, "EDM" and "house" were treated as completely different genres even though they're closely related. I also found that the program doesn't validate user input, so unrealistic values still produce recommendations instead of being rejected. Since the dataset is small, the same songs can also show up often across different users.
 
 ---
 
 ## Reflection
 
-Read and complete `model_card.md`:
+Building this recommender made me realize that recommendation systems aren't nearly as random as they seem. Small decisions, like how much weight you give a feature or how you compare genres, can completely change the results.
 
-[**Model Card**](model_card.md)
-
-Write 1 to 2 paragraphs here about what you learned:
-
-- about how recommenders turn data into predictions
-- about where bias or unfairness could show up in systems like this
+AI definitely helped me move through the project faster, but I also learned that I couldn't just accept every suggestion without checking it myself. Running the code, testing different profiles, and verifying the results helped me understand what the recommender was actually doing instead of just trusting the output.
 
 
 
