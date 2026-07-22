@@ -111,8 +111,6 @@ You can add more tests in `tests/test_recommender.py`.
 
 ## Sample Recommendation Output
 
-Paste a sample of your recommender's output here as a text block so a reader can see what it produces:
-
 ```
 Top recommendations:
 
@@ -132,7 +130,9 @@ Top recommendations:
    Because: energy similarity (+0.15), danceability similarity (+0.14), valence similarity (+0.15), tempo similarity (+0.14)
 ```
 
-**Screenshot or video** *(optional)*: <!-- Insert a screenshot or demo video link here -->
+**Screenshot or video** *(optional)*:
+
+![Music Recommender Demo](images/demo.png)
 
 ---
 
@@ -220,6 +220,3 @@ One limitation I noticed is that the recommender only recognizes exact genre mat
 Building this recommender made me realize that recommendation systems aren't nearly as random as they seem. Small decisions, like how much weight you give a feature or how you compare genres, can completely change the results.
 
 AI definitely helped me move through the project faster, but I also learned that I couldn't just accept every suggestion without checking it myself. Running the code, testing different profiles, and verifying the results helped me understand what the recommender was actually doing instead of just trusting the output.
-
-
-
