@@ -2,39 +2,15 @@
 
 ## Project Summary
 
-For this project, I built a content-based music recommender that suggests songs based on a user's preferences. Each song is compared to the user's preferred genre, mood, energy, danceability, valence, and tempo, then given a weighted score. I also tested the recommender with different user profiles to see where it worked well and where it struggled.
+Music Recommender Simulation is an AI assisted music recommendation system that builds personalized song suggestions using weighted scoring rather than simple keyword matching. The original project analyzes a user's music preferences, scores songs based on characteristics such as genre, mood, energy, danceability, valence, and tempo, and returns the highest ranked recommendations. For this final version, I expanded the project by adding AI generated explanations, reliability checks, logging, and guardrails to improve transparency and trustworthiness.
 
 ---
 
-## How The System Works
+## Architecture Overview
 
-When I started designing this recommender, I wanted it to focus on finding the best match for the listener instead of assuming certain songs are automatically better because they’re faster or have more energy. My recommender uses a simple content-based approach by comparing each song’s characteristics to the user’s preferences. Every song receives a score based on how closely it matches what the user likes, and the songs with the highest scores are recommended first.
+The Music Recommender Simulation follows a structured workflow from user input to AI generated output. First, the system validates the user's music preferences. If the input is valid, it loads song data from the dataset, scores each song using weighted scoring, ranks the songs, and selects the highest scoring recommendations.
 
-Song Features
-
-Each Song includes:
-
-* Genre
-* Mood
-* Energy
-* Valence
-* Danceability
-* Tempo (BPM)
-
-UserProfile
-
-The UserProfile stores the user’s preferred:
-
-* Genre
-* Mood
-* Energy
-* Valence
-* Danceability
-* Tempo (BPM)
-
-How Songs Are Scored
-
-Genre and mood receive points when they are an exact match with the user’s preferences. Energy, valence, danceability, and tempo are scored based on how close they are to the user’s preferred values instead of whether they are simply higher or lower. Each feature has a weight, and those weighted values are combined to create one overall recommendation score.
+After recommendations are generated, an AI explanation component creates plain language explanations describing why each song was recommended. A reliability checker then evaluates those explanations before they are shown to the user. If an explanation fails validation, the system displays a safe fallback explanation instead. Throughout the process, logging records requests, results, and errors to support debugging and improve reliability.
 
 ### Algorithm Recipe
 
@@ -71,6 +47,8 @@ flowchart TD
     F --> G[Sort songs from highest to lowest score]
     G --> H[Return Top K recommendations]
 ```
+
+The diagram above illustrates the overall flow of the Music Recommender Simulation from user input through recommendation generation, AI explanation, reliability checking, logging, and final user review.
 
 ---
 
@@ -109,7 +87,20 @@ You can add more tests in `tests/test_recommender.py`.
 
 ---
 
-## Sample Recommendation Output
+## Sample Interactions
+
+### Example 1 – Happy Pop Listener
+
+**Input**
+
+- Genre: Pop
+- Mood: Happy
+- Energy: High
+- Danceability: High
+- Valence: High
+- Tempo: 120 BPM
+
+**Output**
 
 ```
 Top recommendations:
@@ -128,6 +119,66 @@ Top recommendations:
 
 5. Pulse Republic (Score: 0.58)
    Because: energy similarity (+0.15), danceability similarity (+0.14), valence similarity (+0.15), tempo similarity (+0.14)
+```
+
+### Example 2 – Conflicting Preferences
+
+**Input**
+
+- Genre: Classical
+- Mood: Melancholy
+- Energy: 0.95
+- Danceability: 0.92
+- Valence: 0.05
+- Tempo: 150 BPM
+
+**Output**
+
+```
+1. Elegy for Winter (Score: 0.62)
+   Because: genre match (+0.25), mood match (+0.13), energy similarity (+0.06), danceability similarity (+0.08), valence similarity (+0.08), tempo similarity (+0.02)
+
+2. Storm Runner (Score: 0.50)
+   Because: energy similarity (+0.15), danceability similarity (+0.12), valence similarity (+0.09), tempo similarity (+0.15)
+
+3. Iron Verdict (Score: 0.49)
+   Because: energy similarity (+0.16), danceability similarity (+0.10), valence similarity (+0.09), tempo similarity (+0.15)
+
+4. Gym Hero (Score: 0.48)
+   Because: energy similarity (+0.16), danceability similarity (+0.15), valence similarity (+0.04), tempo similarity (+0.12)
+
+5. Pulse Republic (Score: 0.45)
+   Because: energy similarity (+0.15), danceability similarity (+0.15), valence similarity (+0.04), tempo similarity (+0.11)
+```
+
+### Example 3 – Invalid Input Values
+
+**Input**
+
+- Genre: Pop
+- Mood: Happy
+- Energy: 1.6 (out of range)
+- Danceability: -0.3 (out of range)
+- Valence: 0.8
+- Tempo: 320 BPM (out of range)
+
+**Output**
+
+```
+1. Sunrise City (Score: 0.56)
+   Because: genre match (+0.25), mood match (+0.13), energy similarity (+0.04), danceability similarity (+0.00), valence similarity (+0.14), tempo similarity (+0.00)
+
+2. Gym Hero (Score: 0.45)
+   Because: genre match (+0.25), energy similarity (+0.05), danceability similarity (+0.00), valence similarity (+0.15), tempo similarity (+0.00)
+
+3. Rooftop Lights (Score: 0.30)
+   Because: mood match (+0.13), energy similarity (+0.03), danceability similarity (+0.00), valence similarity (+0.15), tempo similarity (+0.00)
+
+4. Pulse Republic (Score: 0.19)
+   Because: energy similarity (+0.04), danceability similarity (+0.00), valence similarity (+0.15), tempo similarity (+0.00)
+
+5. Groove Machine (Score: 0.18)
+   Because: energy similarity (+0.03), danceability similarity (+0.00), valence similarity (+0.15), tempo similarity (+0.00)
 ```
 
 **Screenshot or video** *(optional)*:
@@ -200,6 +251,18 @@ Profile: 3. Out-of-range / malformed inputs
 5. Groove Machine (Score: 0.18)
    Because: energy similarity (+0.03), danceability similarity (+0.00), valence similarity (+0.15), tempo similarity (+0.00)
 ```
+
+## Reliability Evaluation
+
+| Test Input | Evaluation Criteria | Result |
+|------------|---------------------|--------|
+| Happy Pop Listener | Recommendations closely match the user's stated preferences | Pass |
+| Conflicting Preferences | Recommendations remain reasonable despite conflicting user preferences | Pass |
+| Invalid Input Values | System handles unrealistic input values without crashing | Pass |
+
+## Testing Summary
+
+I evaluated the recommender using a combination of automated tests, manual testing, and three edge-case user profiles: a happy pop listener, a profile with conflicting preferences, and a profile with invalid input values. Across all of these, the recommender consistently produced ranked recommendations without crashing. The testing also revealed clear areas for improvement, including the recommender's reliance on exact genre matching, its lack of input validation, and the limitations that come from using a small dataset.
 
 ## Experiments You Tried
 
